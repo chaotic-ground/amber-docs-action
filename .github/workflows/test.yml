@@ -36,12 +36,12 @@ jobs:
         run: tests/run.sh
 
       - name: Run the action on the fixture
-        uses: ./
+        uses: $/
         with:
           path: tests/fixture
 
       - name: Run the action with every input set
-        uses: ./
+        uses: $/
         with:
           path: tests/fixture
           entry: lib.ab
