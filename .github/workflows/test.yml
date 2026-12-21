@@ -1,0 +1,52 @@
+---
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions: {}
+
+# Cancel superseded runs; pushes to main are left to finish, keeping a result per merged commit.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'push' }}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The Amber version lives in .tool-versions, where updatecli moves it.
+      - id: version
+        run: echo "amber=$(awk '$1 == "amber" { print $2 }' .tool-versions)" >> "$GITHUB_OUTPUT"
+
+      - uses: lens0021/setup-amber@8d238a8b042c54dc73f555fa5f25948311f5a126  # v2.3.0
+        with:
+          amber-version: ${{ steps.version.outputs.amber }}
+
+      - name: Test the script
+        run: tests/run.sh
+
+      - name: Run the action on the fixture
+        uses: ./
+        with:
+          path: tests/fixture
+
+      - name: Run the action with every input set
+        uses: ./
+        with:
+          path: tests/fixture
+          entry: lib.ab
+          readme: README.md
+          check: 'false'
+
+      - name: Check the action wrote nothing new
+        run: git diff --exit-code

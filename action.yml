@@ -1,0 +1,35 @@
+---
+name: Amber docs
+description: Checks or writes the public API of an Amber library, from amber docs, in its README.
+branding:
+  icon: book-open
+  color: orange
+
+inputs:
+  path:
+    description: Directory of the library, where the entry file and the README are.
+    default: .
+  entry:
+    description: The entry file, relative to path. Empty means the one .ab file in path.
+    default: ''
+  readme:
+    description: The README, relative to path.
+    default: README.md
+  check:
+    description: true fails when the README is out of date; false rewrites it.
+    default: 'true'
+
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      working-directory: ${{ inputs.path }}
+      env:
+        ENTRY: ${{ inputs.entry }}
+        README: ${{ inputs.readme }}
+        CHECK: ${{ inputs.check }}
+      run: |
+        args=(--readme "$README")
+        if [ "$CHECK" = true ]; then args+=(--check); fi
+        if [ -n "$ENTRY" ]; then args+=(-- "$ENTRY"); fi
+        "$GITHUB_ACTION_PATH/amber-docs.sh" "${args[@]}"

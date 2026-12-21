@@ -1,0 +1,10 @@
+fun helper(n: Int): Int {
+    return n
+}
+
+/// Adds `a` and `b`.
+///
+/// Neither may be negative.
+pub fun add(a: Int, b: Int): Int {
+    return helper(a) + b
+}

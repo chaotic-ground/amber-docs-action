@@ -1,0 +1,10 @@
+pub import { add } from "./src/math.ab"
+
+/// Returns `text` twice.
+pub fun twice(text: Text): Text {
+    return "{text}{text}"
+}
+
+fun hidden(): Text {
+    return "not documented"
+}
