@@ -1,9 +1,8 @@
 module "repo" {
   source = "git::https://github.com/chaotic-ground/terraform-github-chaotic-repository?ref=v1.0.0"
 
-  name        = "github-template"
-  description = "Template with the shared CI set for new chaotic-ground repositories"
-  is_template = true
+  name        = "amber-docs-action"
+  description = ""
   required_checks = [
     "actionlint",
     "no-long-comments",
@@ -19,15 +18,15 @@ module "repo" {
 }
 
 import {
-  id = "github-template"
+  id = "amber-docs-action"
   to = module.repo.github_repository.this
 }
 import {
-  id = "github-template:30124335"
+  id = "amber-docs-action:30124335"
   to = module.repo.github_repository_ruleset.default
 }
 import {
   for_each = var.github_actions ? {} : { alerts = 0 }
-  id       = "github-template"
+  id       = "amber-docs-action"
   to       = module.repo.github_repository_vulnerability_alerts.this[each.value]
 }
