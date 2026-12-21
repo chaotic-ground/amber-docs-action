@@ -28,3 +28,7 @@ import {
   id       = "amber-docs-action"
   to       = module.repo.github_repository_vulnerability_alerts.this[each.value]
 }
+import {
+  id = "amber-docs-action:30169034"
+  to = module.repo.github_repository_ruleset.default
+}
