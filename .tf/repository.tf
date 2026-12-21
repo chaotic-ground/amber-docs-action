@@ -2,7 +2,8 @@ module "repo" {
   source = "git::https://github.com/chaotic-ground/terraform-github-chaotic-repository?ref=v1.0.0"
 
   name        = "amber-docs-action"
-  description = ""
+  description = "Writes the public API of an Amber library into its README with amber docs"
+  topics      = ["amber", "amber-lang", "github-actions"]
   required_checks = [
     "actionlint",
     "no-long-comments",
@@ -10,6 +11,7 @@ module "repo" {
     "rumdl",
     "semantic-pull-request",
     "taplo",
+    "test",
     "typos",
     "yamllint",
     "zizmor",
@@ -20,10 +22,6 @@ module "repo" {
 import {
   id = "amber-docs-action"
   to = module.repo.github_repository.this
-}
-import {
-  id = "amber-docs-action:30124335"
-  to = module.repo.github_repository_ruleset.default
 }
 import {
   for_each = var.github_actions ? {} : { alerts = 0 }
