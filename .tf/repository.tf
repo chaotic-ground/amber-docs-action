@@ -1,5 +1,5 @@
 module "repo" {
-  source = "git::https://github.com/chaotic-ground/terraform-github-chaotic-repository?ref=v1.0.0"
+  source = "git::https://github.com/chaotic-ground/terraform-github-chaotic-repository?ref=v1.0.1"
 
   name        = "amber-docs-action"
   description = "Writes the public API of an Amber library into its README with amber docs"
